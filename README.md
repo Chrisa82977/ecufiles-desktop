@@ -25,8 +25,8 @@ Releases are built by GitHub Actions from this repository.
 ## Code signing policy
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-- Committers and reviewers: [Christopher Laiber-Gödl](https://github.com/OWNER) (owner)
-- Approvers: [Christopher Laiber-Gödl](https://github.com/OWNER) (owner)
+- Committers and reviewers: [Christopher Laiber-Gödl](https://github.com/Chrisa82977) (owner)
+- Approvers: [Christopher Laiber-Gödl](https://github.com/Chrisa82977) (owner)
 - Only binaries built by GitHub Actions from this repository are signed. Every release is approved manually.
 
 ## Privacy policy
