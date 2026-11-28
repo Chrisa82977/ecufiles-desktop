@@ -1,0 +1,59 @@
+<Window x:Class="EcufilesDesktop.NeuerAuftragWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Neuer Auftrag" Width="640" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource Fenster}" AllowDrop="True" Drop="Window_Drop" DragOver="Window_DragOver">
+  <Grid x:Name="Wurzel">
+    <StackPanel Margin="14">
+      <GroupBox Header="1 · Original-File">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Datei wählen …" Style="{StaticResource WerkzeugKnopf}" Click="Waehlen_Click" BorderBrush="{StaticResource Linie}"/>
+          <StackPanel>
+            <TextBlock x:Name="DateiName" Text="File hierher ziehen oder „Datei wählen …“" FontFamily="{StaticResource Mono}"/>
+            <TextBlock x:Name="Erkannt" Foreground="{StaticResource Leise}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+        </DockPanel>
+      </GroupBox>
+
+      <GroupBox Header="2 · Fahrzeug">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition Width="Auto"/><ColumnDefinition/>
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+          </Grid.RowDefinitions>
+          <TextBlock Text="Kategorie" Style="{StaticResource Feldname}"/>
+          <ComboBox x:Name="Kategorie" Grid.Column="1" Margin="0,3" SelectionChanged="Neu_Berechnen"/>
+          <TextBlock Text="Flash-Tool" Grid.Column="3" Style="{StaticResource Feldname}"/>
+          <ComboBox x:Name="Flashtool" Grid.Column="4" Margin="0,3"/>
+          <TextBlock Text="Marke" Grid.Row="1" Style="{StaticResource Feldname}"/>
+          <TextBox x:Name="Marke" Grid.Row="1" Grid.Column="1" Margin="0,3"/>
+          <TextBlock Text="Modell" Grid.Row="1" Grid.Column="3" Style="{StaticResource Feldname}"/>
+          <TextBox x:Name="Modell" Grid.Row="1" Grid.Column="4" Margin="0,3"/>
+          <TextBlock Text="Baujahr" Grid.Row="2" Style="{StaticResource Feldname}"/>
+          <TextBox x:Name="Baujahr" Grid.Row="2" Grid.Column="1" Margin="0,3" MaxLength="4"/>
+          <TextBlock Text="Motor" Grid.Row="2" Grid.Column="3" Style="{StaticResource Feldname}"/>
+          <TextBox x:Name="Motor" Grid.Row="2" Grid.Column="4" Margin="0,3"/>
+          <TextBlock Text="ECU" Grid.Row="3" Style="{StaticResource Feldname}"/>
+          <TextBox x:Name="Ecu" Grid.Row="3" Grid.Column="1" Margin="0,3" FontFamily="{StaticResource Mono}"/>
+        </Grid>
+      </GroupBox>
+
+      <GroupBox Header="3 · Leistungen">
+        <WrapPanel x:Name="Optionen"/>
+      </GroupBox>
+
+      <GroupBox Header="Anmerkung (optional)">
+        <TextBox x:Name="Anmerkung" Height="54" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"/>
+      </GroupBox>
+
+      <TextBlock x:Name="Fehler" Foreground="{StaticResource Rot}" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="Collapsed"/>
+      <DockPanel LastChildFill="False">
+        <TextBlock x:Name="Preis" DockPanel.Dock="Left" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <Button x:Name="Senden" DockPanel.Dock="Right" Content="Auftrag senden" Style="{StaticResource Haupt}" Click="Senden_Click" IsDefault="True"/>
+        <Button DockPanel.Dock="Right" Content="Abbrechen" Style="{StaticResource WerkzeugKnopf}" Margin="0,0,8,0" IsCancel="True"/>
+      </DockPanel>
+    </StackPanel>
+  </Grid>
+</Window>

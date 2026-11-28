@@ -1,0 +1,177 @@
+<Application x:Class="EcufilesDesktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+  <Application.Resources>
+    <!-- Werkzeug-Optik: grau, kompakt, klare Linien, rot als Akzent -->
+    <SolidColorBrush x:Key="Fenster" Color="#ECEEF1"/>
+    <SolidColorBrush x:Key="Flaeche" Color="#F7F8FA"/>
+    <SolidColorBrush x:Key="Weiss" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Linie" Color="#C5CAD3"/>
+    <SolidColorBrush x:Key="LinieHell" Color="#DDE1E7"/>
+    <SolidColorBrush x:Key="Text" Color="#1C2128"/>
+    <SolidColorBrush x:Key="Leise" Color="#5D6775"/>
+    <SolidColorBrush x:Key="Kopf" Color="#20262E"/>
+    <SolidColorBrush x:Key="KopfText" Color="#E6EAF0"/>
+    <SolidColorBrush x:Key="Akzent" Color="#D4001A"/>
+    <SolidColorBrush x:Key="Auswahl" Color="#CFE3FA"/>
+    <SolidColorBrush x:Key="Gruen" Color="#1E8E3E"/>
+    <SolidColorBrush x:Key="Gelb" Color="#B7791F"/>
+    <SolidColorBrush x:Key="Rot" Color="#C62828"/>
+    <FontFamily x:Key="Mono">Consolas</FontFamily>
+
+    <Style TargetType="{x:Type Window}">
+      <Setter Property="FontFamily" Value="Segoe UI"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style x:Key="WerkzeugKnopf" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Padding" Value="8,3"/>
+      <Setter Property="Margin" Value="1,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="2" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#DCE6F2"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#9DB4D0"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#C4D6EC"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Haupt" TargetType="Button">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="{StaticResource Akzent}"/>
+      <Setter Property="Padding" Value="14,5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#B00016"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="ModulKnopf" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource KopfText}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" Padding="10,9" BorderThickness="3,0,0,0" BorderBrush="Transparent">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Akzent}"/>
+                <Setter TargetName="b" Property="Background" Value="#2D3540"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#29303A"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Feldname" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Leise}"/>
+      <Setter Property="Margin" Value="0,3,10,3"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Feldwert" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Margin" Value="0,3"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style TargetType="GroupBox">
+      <Setter Property="BorderBrush" Value="{StaticResource Linie}"/>
+      <Setter Property="Padding" Value="8"/>
+      <Setter Property="Margin" Value="0,0,0,8"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Padding" Value="4,3"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Linie}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="PasswordBox">
+      <Setter Property="Padding" Value="4,3"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Linie}"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Padding" Value="5,3"/>
+    </Style>
+
+    <Style TargetType="DataGrid">
+      <Setter Property="Background" Value="{StaticResource Weiss}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Linie}"/>
+      <Setter Property="RowBackground" Value="{StaticResource Weiss}"/>
+      <Setter Property="AlternatingRowBackground" Value="#F4F6F9"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource LinieHell}"/>
+      <Setter Property="VerticalGridLinesBrush" Value="{StaticResource LinieHell}"/>
+      <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+      <Setter Property="HeadersVisibility" Value="Column"/>
+      <Setter Property="AutoGenerateColumns" Value="False"/>
+      <Setter Property="IsReadOnly" Value="True"/>
+      <Setter Property="SelectionMode" Value="Single"/>
+      <Setter Property="CanUserResizeRows" Value="False"/>
+      <Setter Property="RowHeight" Value="24"/>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Background" Value="#E3E7EC"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="6,4"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Linie}"/>
+      <Setter Property="BorderThickness" Value="0,0,1,1"/>
+    </Style>
+    <Style TargetType="DataGridCell">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="6,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="DataGridCell">
+            <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="{StaticResource Auswahl}"/>
+          <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </Application.Resources>
+</Application>

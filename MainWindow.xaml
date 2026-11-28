@@ -1,0 +1,124 @@
+<Window x:Class="EcufilesDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ecufiles Desktop" MinWidth="820" MinHeight="520"
+        Background="{StaticResource Fenster}" WindowStartupLocation="CenterScreen" AllowDrop="True"
+        Drop="Window_Drop" DragOver="Window_DragOver" PreviewMouseWheel="Window_PreviewMouseWheel">
+  <Window.InputBindings>
+    <KeyBinding Key="N" Modifiers="Ctrl" Command="{x:Static ApplicationCommands.New}"/>
+    <KeyBinding Key="F5" Command="{x:Static NavigationCommands.Refresh}"/>
+    <KeyBinding Key="S" Modifiers="Ctrl" Command="{x:Static ApplicationCommands.Save}"/>
+    <KeyBinding Key="OemPlus" Modifiers="Ctrl" Command="{x:Static NavigationCommands.IncreaseZoom}"/>
+    <KeyBinding Key="Add" Modifiers="Ctrl" Command="{x:Static NavigationCommands.IncreaseZoom}"/>
+    <KeyBinding Key="OemMinus" Modifiers="Ctrl" Command="{x:Static NavigationCommands.DecreaseZoom}"/>
+    <KeyBinding Key="Subtract" Modifiers="Ctrl" Command="{x:Static NavigationCommands.DecreaseZoom}"/>
+    <KeyBinding Key="D0" Modifiers="Ctrl" Command="{x:Static NavigationCommands.Zoom}"/>
+    <KeyBinding Key="NumPad0" Modifiers="Ctrl" Command="{x:Static NavigationCommands.Zoom}"/>
+  </Window.InputBindings>
+  <Window.CommandBindings>
+    <CommandBinding Command="{x:Static ApplicationCommands.New}" Executed="Neu_Click"/>
+    <CommandBinding Command="{x:Static NavigationCommands.Refresh}" Executed="Aktualisieren_Click"/>
+    <CommandBinding Command="{x:Static ApplicationCommands.Save}" Executed="Speichern_Click"/>
+    <CommandBinding Command="{x:Static NavigationCommands.IncreaseZoom}" Executed="ZoomPlus"/>
+    <CommandBinding Command="{x:Static NavigationCommands.DecreaseZoom}" Executed="ZoomMinus"/>
+    <CommandBinding Command="{x:Static NavigationCommands.Zoom}" Executed="Zoom100"/>
+  </Window.CommandBindings>
+
+  <DockPanel x:Name="Wurzel">
+    <!-- Menü -->
+    <Menu DockPanel.Dock="Top" Background="{StaticResource Flaeche}" Padding="2">
+      <MenuItem Header="_Datei">
+        <MenuItem Header="_Neuer Auftrag …" InputGestureText="Strg+N" Command="{x:Static ApplicationCommands.New}"/>
+        <MenuItem Header="Aus_gangsordner öffnen" Click="Ordner_Click"/>
+        <Separator/>
+        <MenuItem Header="_Einstellungen …" Click="Einstellungen_Click"/>
+        <Separator/>
+        <MenuItem Header="_Beenden" Click="Beenden_Click"/>
+      </MenuItem>
+      <MenuItem Header="_Auftrag">
+        <MenuItem Header="_Aktualisieren" InputGestureText="F5" Command="{x:Static NavigationCommands.Refresh}"/>
+        <MenuItem Header="Tuning-File _speichern" InputGestureText="Strg+S" Command="{x:Static ApplicationCommands.Save}"/>
+        <MenuItem Header="Im _Browser zeigen" Click="AuftraegeWeb_Click"/>
+      </MenuItem>
+      <MenuItem Header="_Konto">
+        <MenuItem Header="_Credits kaufen …" Click="Credits_Click"/>
+        <MenuItem Header="WinOLS-Credits …" Click="Winols_Click"/>
+        <MenuItem Header="_Rechnungen / Profil …" Click="Profil_Click"/>
+        <Separator/>
+        <MenuItem Header="_Abmelden" Click="Abmelden_Click"/>
+      </MenuItem>
+      <MenuItem Header="A_nsicht">
+        <MenuItem Header="Skalierung" x:Name="SkalierungMenue"/>
+        <MenuItem Header="Vergrößern" InputGestureText="Strg++" Command="{x:Static NavigationCommands.IncreaseZoom}"/>
+        <MenuItem Header="Verkleinern" InputGestureText="Strg+-" Command="{x:Static NavigationCommands.DecreaseZoom}"/>
+        <MenuItem Header="100 %" InputGestureText="Strg+0" Command="{x:Static NavigationCommands.Zoom}"/>
+        <Separator/>
+        <MenuItem Header="_Protokoll" x:Name="ProtokollMenue" IsCheckable="True" Click="Protokoll_Click"/>
+      </MenuItem>
+      <MenuItem Header="_Hilfe">
+        <MenuItem Header="ecufiles.io öffnen" Click="Web_Click"/>
+        <MenuItem Header="Ü_ber ecufiles Desktop" Click="Ueber_Click"/>
+      </MenuItem>
+    </Menu>
+
+    <!-- Werkzeugleiste -->
+    <Border DockPanel.Dock="Top" Background="{StaticResource Flaeche}" BorderBrush="{StaticResource Linie}" BorderThickness="0,0,0,1" Padding="4,3">
+      <DockPanel LastChildFill="False">
+        <Button Style="{StaticResource WerkzeugKnopf}" Command="{x:Static ApplicationCommands.New}" ToolTip="Neuer Auftrag (Strg+N)">
+          <TextBlock><Run Text="＋" Foreground="{StaticResource Akzent}" FontWeight="Bold"/><Run Text=" Neuer Auftrag"/></TextBlock>
+        </Button>
+        <Button Style="{StaticResource WerkzeugKnopf}" Command="{x:Static NavigationCommands.Refresh}" Content="⟳  Aktualisieren" ToolTip="F5"/>
+        <Button Style="{StaticResource WerkzeugKnopf}" Command="{x:Static ApplicationCommands.Save}" Content="⭳  File speichern" ToolTip="Strg+S"/>
+        <Button Style="{StaticResource WerkzeugKnopf}" Click="Ordner_Click" Content="🗁  Ausgangsordner"/>
+        <Rectangle Width="1" Fill="{StaticResource Linie}" Margin="6,3"/>
+        <Button Style="{StaticResource WerkzeugKnopf}" Click="Credits_Click" Content="€  Credits kaufen"/>
+        <Button DockPanel.Dock="Right" Style="{StaticResource WerkzeugKnopf}" Click="Einstellungen_Click" Content="⚙  Einstellungen"/>
+      </DockPanel>
+    </Border>
+
+    <!-- Statusleiste -->
+    <StatusBar DockPanel.Dock="Bottom" Background="{StaticResource Kopf}" Foreground="{StaticResource KopfText}" Padding="4,1">
+      <StatusBarItem><TextBlock><Run x:Name="VerbPunkt" Text="●" Foreground="#3FB950"/><Run x:Name="VerbText" Text=" verbunden"/></TextBlock></StatusBarItem>
+      <Separator Background="#3A424D"/>
+      <StatusBarItem><TextBlock x:Name="KontoText"/></StatusBarItem>
+      <Separator Background="#3A424D"/>
+      <StatusBarItem><TextBlock x:Name="CreditsText" FontFamily="{StaticResource Mono}"/></StatusBarItem>
+      <Separator Background="#3A424D"/>
+      <StatusBarItem><TextBlock x:Name="StandText" FontFamily="{StaticResource Mono}"/></StatusBarItem>
+      <StatusBarItem HorizontalAlignment="Right">
+        <TextBlock><Run x:Name="ZoomText" FontFamily="{StaticResource Mono}"/><Run Text="   v"/><Run x:Name="VersionText"/></TextBlock>
+      </StatusBarItem>
+    </StatusBar>
+
+    <!-- Bausteine links -->
+    <Border DockPanel.Dock="Left" Width="150" Background="{StaticResource Kopf}">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="12,12,8,14" FontSize="17" FontWeight="Bold" Foreground="{StaticResource KopfText}">
+          <Run Text="ecu"/><Run Text="files" Foreground="{StaticResource Akzent}"/>
+        </TextBlock>
+        <TextBlock DockPanel.Dock="Bottom" Margin="12,0,8,10" Foreground="#7D8796" FontSize="10.5" TextWrapping="Wrap" Text="Weitere Bausteine folgen."/>
+        <StackPanel x:Name="Leiste"/>
+      </DockPanel>
+    </Border>
+
+    <!-- Inhalt + Protokoll -->
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition x:Name="ProtokollZeile" Height="140" MinHeight="0"/>
+      </Grid.RowDefinitions>
+      <ContentControl x:Name="Inhalt"/>
+      <GridSplitter x:Name="ProtokollTrenner" Grid.Row="1" Height="5" HorizontalAlignment="Stretch" Background="{StaticResource LinieHell}"/>
+      <DockPanel x:Name="ProtokollBereich" Grid.Row="2" Background="{StaticResource Weiss}">
+        <Border DockPanel.Dock="Top" Background="#E3E7EC" BorderBrush="{StaticResource Linie}" BorderThickness="0,1,0,1" Padding="8,3">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Style="{StaticResource WerkzeugKnopf}" Padding="6,0" Content="Leeren" Click="LogLeeren_Click"/>
+            <TextBlock Text="Protokoll" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          </DockPanel>
+        </Border>
+        <ListBox x:Name="Protokoll" BorderThickness="0" FontFamily="{StaticResource Mono}" FontSize="11.5"/>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</Window>

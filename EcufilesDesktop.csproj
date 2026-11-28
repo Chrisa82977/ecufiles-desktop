@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ecufiles</AssemblyName>
+    <RootNamespace>EcufilesDesktop</RootNamespace>
+    <Product>ecufiles</Product>
+    <Company>ecufiles.io</Company>
+    <Version>1.1.0</Version>
+    <ApplicationIcon Condition="Exists('Assets\ecufiles.ico')">Assets\ecufiles.ico</ApplicationIcon>
+    <!-- eine einzelne .exe zum Weitergeben -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,32 @@
+<Window x:Class="EcufilesDesktop.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ecufiles – Anmelden" Width="420" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Fenster}">
+  <StackPanel>
+    <Border Background="{StaticResource Kopf}" Padding="20,16">
+      <StackPanel>
+        <TextBlock FontSize="20" FontWeight="Bold" Foreground="{StaticResource KopfText}">
+          <Run Text="ecu"/><Run Text="files" Foreground="{StaticResource Akzent}"/><Run Text=" Desktop"/>
+        </TextBlock>
+        <TextBlock Text="Tuning-Files · Anmeldung mit deinem ecufiles.io-Konto" Foreground="#9AA4B2" Margin="0,2,0,0"/>
+      </StackPanel>
+    </Border>
+    <StackPanel Margin="20,16,20,18">
+      <TextBlock Text="E-Mail" Style="{StaticResource Feldname}"/>
+      <TextBox x:Name="Email"/>
+      <TextBlock Text="Passwort" Style="{StaticResource Feldname}" Margin="0,10,0,3"/>
+      <PasswordBox x:Name="Passwort" KeyDown="Passwort_KeyDown"/>
+      <CheckBox x:Name="Merken" Content="Angemeldet bleiben" IsChecked="True" Margin="0,10,0,0"/>
+      <TextBlock x:Name="Fehler" Foreground="{StaticResource Rot}" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+      <DockPanel Margin="0,16,0,0" LastChildFill="False">
+        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center">
+          <Hyperlink Click="Registrieren_Click">Konto erstellen</Hyperlink>
+          <Run Text="  ·  "/>
+          <Hyperlink Click="Vergessen_Click">Passwort vergessen</Hyperlink>
+        </TextBlock>
+        <Button x:Name="Anmelden" DockPanel.Dock="Right" Content="Anmelden" Style="{StaticResource Haupt}" Click="Anmelden_Click" IsDefault="True"/>
+      </DockPanel>
+    </StackPanel>
+  </StackPanel>
+</Window>

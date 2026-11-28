@@ -1,0 +1,38 @@
+<Window x:Class="EcufilesDesktop.EinstellungenWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Einstellungen" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource Fenster}">
+  <StackPanel x:Name="Wurzel" Margin="14">
+    <GroupBox Header="Fertige Files">
+      <StackPanel>
+        <TextBlock Text="Ausgangsordner" Style="{StaticResource Feldname}"/>
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="…" Width="32" Margin="6,0,0,0" Click="Waehlen_Click"/>
+          <TextBox x:Name="Ordner" FontFamily="{StaticResource Mono}"/>
+        </DockPanel>
+        <CheckBox x:Name="Auto" Content="Fertige Files automatisch speichern" Margin="0,10,0,0"/>
+        <CheckBox x:Name="Oeffnen" Content="Nach dem Speichern den Ordner öffnen" Margin="0,6,0,0"/>
+      </StackPanel>
+    </GroupBox>
+    <GroupBox Header="Programm">
+      <StackPanel>
+        <CheckBox x:Name="Tray" Content="Beim Schließen im Hintergrund weiterlaufen (Symbol neben der Uhr)"/>
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+          <TextBlock Text="Abfrage alle" Style="{StaticResource Feldname}"/>
+          <TextBox x:Name="Sekunden" Width="50" FontFamily="{StaticResource Mono}"/>
+          <TextBlock Text="Sekunden" Style="{StaticResource Feldname}" Margin="6,0,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Text="Skalierung" Style="{StaticResource Feldname}"/>
+          <Slider x:Name="Skala" Width="220" Minimum="75" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding Value, ElementName=Skala, StringFormat={}{0:0} %}" Margin="8,0,0,0" VerticalAlignment="Center" FontFamily="{StaticResource Mono}"/>
+        </StackPanel>
+      </StackPanel>
+    </GroupBox>
+    <DockPanel LastChildFill="False">
+      <Button DockPanel.Dock="Right" Content="Speichern" Style="{StaticResource Haupt}" Click="Speichern_Click" IsDefault="True"/>
+      <Button DockPanel.Dock="Right" Content="Abbrechen" Style="{StaticResource WerkzeugKnopf}" IsCancel="True" Margin="0,0,8,0"/>
+    </DockPanel>
+  </StackPanel>
+</Window>
